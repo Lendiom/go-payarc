@@ -19,12 +19,12 @@ type ChargesResponse struct {
 }
 
 type Charge struct {
-	Object               string `json:"object"`
-	ID                   string `json:"id"`
-	Type                 string `json:"type"`
-	ChargeDescription    string `json:"charge_description,omitempty"`
-	StatementDescription string `json:"statement_description,omitempty"`
-	ExternalOrderID      int    `json:"external_order_id,omitempty"`
+	Object               string          `json:"object"`
+	ID                   string          `json:"id"`
+	Type                 string          `json:"type"`
+	ChargeDescription    string          `json:"charge_description,omitempty"`
+	StatementDescription string          `json:"statement_description,omitempty"`
+	ExternalOrderID      ExternalOrderID `json:"external_order_id,omitempty"`
 
 	Amount         int `json:"amount,omitempty"`
 	AmountApproved int `json:"amount_approved,omitempty"`

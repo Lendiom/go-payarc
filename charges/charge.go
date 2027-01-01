@@ -22,12 +22,12 @@ type CreateChargeResponse struct {
 }
 
 type ChargeResult struct {
-	Object               string `json:"object"`
-	ID                   string `json:"id"`
-	Type                 string `json:"type"`
-	ChargeDescription    string `json:"charge_description"`
-	StatementDescription string `json:"statement_description"`
-	ExternalOrderID      int    `json:"external_order_id"`
+	Object               string                 `json:"object"`
+	ID                   string                 `json:"id"`
+	Type                 string                 `json:"type"`
+	ChargeDescription    string                 `json:"charge_description"`
+	StatementDescription string                 `json:"statement_description"`
+	ExternalOrderID      payarc.ExternalOrderID `json:"external_order_id"`
 
 	Amount         int    `json:"amount"`
 	AmountApproved string `json:"amount_approved"`

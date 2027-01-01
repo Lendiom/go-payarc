@@ -146,3 +146,18 @@ func TestCreate_BusinessDeclineLogsAtWarnAndReturnsSentinel(t *testing.T) {
 		})
 	}
 }
+
+// A decode failure here would report an error for a card that was already charged.
+func TestCreate_AcceptsStringExternalOrderID(t *testing.T) {
+	svc, done := newServiceForTest(t, http.StatusCreated, `{"data":{"id":"chg_abc123","external_order_id":"INV-1042"}}`)
+	defer done()
+
+	charge, err := svc.Create(ChargeInput{})
+	if err != nil {
+		t.Fatalf("Create returned error: %v", err)
+	}
+
+	if charge.ID != "chg_abc123" || charge.ExternalOrderID != "INV-1042" {
+		t.Errorf("charge = %q with order id %q, want chg_abc123 with INV-1042", charge.ID, charge.ExternalOrderID)
+	}
+}
